@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <title>OBMC LP</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: url('bg-photo.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .navbar { 
+            background-color: #315173; 
+            padding: 10px 0; 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); 
+        }
+
+        .logo { 
+            width: 48px; 
+            height: 48px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            padding: 2px;
+        }
+
+        .navbar .nav-link { 
+            color: #E8C565; 
+            font-weight: 800; 
+            font-size: 0.95rem; 
+            margin: 0 4px; 
+            padding: 7px 13px; 
+            border-radius: 50px; 
+            white-space: nowrap; 
+            transition: all 0.25s ease;
+        }
+
+        .navbar .nav-link:hover, .navbar .nav-link.active { 
+            background-color: #27425E;
+            color: #F4E092;
+        }
+
+        .search-pill { 
+            background-color: white; 
+            border-radius: 50px; 
+            padding: 4px 14px; 
+            display: flex; 
+            align-items: center; 
+            width: 155px; 
+            height: 36px;
+            flex-shrink: 0;
+        }
+
+        .search-pill input { 
+            border: none; 
+            outline: none; 
+            width: 100%; 
+            font-size: 0.9rem; 
+            color: #315173;
+            background: transparent;
+        }
+
+        .btn-portal { 
+            background-color: #F4E092; 
+            color: #315173; 
+            font-weight: 800; 
+            font-size: 0.95rem; 
+            border-radius: 50px; 
+            padding: 5px 18px; 
+            height: 36px; 
+            display: inline-flex; 
+            align-items: center; 
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .btn-portal:hover { 
+            background-color: #E8C565; 
+            color: #27425E;
+        }
+
+        .main-wrapper { 
+            flex: 1; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 40px 20px; 
+        }
+
+        .content-container {
+            background-color: rgba(49, 81, 115, 0.90);
+            border-radius: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+            max-width: 1000px;
+            width: 95%;
+            padding: 35px 40px;
+            color: #E8C565;
+        }
+
+        .title-pill { 
+            background-color: #27425E; 
+            display: inline-block; 
+            padding: 10px 32px; 
+            border-radius: 20px; 
+            margin-bottom: 25px;
+        }
+
+        .title-pill h2 { 
+            font-size: 2.2rem; 
+            font-weight: 800; 
+            margin: 0; 
+            color: #E8C565; 
+            -webkit-text-stroke: 1px #8A6D2F;
+        }
+
+        /* Section Subheadings */
+        .section-heading {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: #F4E092;
+            border-bottom: 2px solid #27425E;
+            padding-bottom: 6px;
+        }
+
+        /* School Schedule Table */
+        .schedule-table {
+            width: 100%;
+            background-color: #27425E;
+            color: #E8C565;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid #E8C565;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .schedule-table th {
+            background-color: #1D334A;
+            color: #F4E092;
+            padding: 12px 15px;
+            font-weight: 800;
+            text-align: left;
+        }
+
+        .schedule-table td {
+            padding: 12px 15px;
+            border-top: 1px solid #315173;
+            font-size: 0.95rem;
+        }
+
+        .campus-info-box {
+            background-color: #27425E;
+            border: 1px solid #E8C565;
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin-top: 18px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            word-break: break-word;
+        }
+
+        .campus-info-box strong {
+            color: #F4E092;
+        }
+
+
+        .contact-form .form-label {
+            color: #F4E092;
+            font-weight: 700;
+        }
+
+        .contact-form .form-control {
+            padding: 0.5rem 0.85rem;
+            font-size: 0.95rem;
+            color: #27425E;
+            background-color: #ffffff;
+            border: 2px solid #E8C565;
+            border-radius: 12px;
+        }
+
+        .btn-contact-submit {
+            background-color: #F4E092;
+            color: #315173;
+            font-weight: 800;
+            font-size: 1.05rem;
+            border: none;
+            border-radius: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-contact-submit:hover {
+            background-color: #E8C565;
+            color: #27425E;
+        }
+
+        .footer {
+            background-color: #315173;
+            color: #E8C565;
+            padding: 14px 20px;
+            margin-top: auto;
+            font-size: 15px;
+            width: 100%;
+            text-align: center;
+            font-weight: 800;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="obmc.logo(1).png" alt="OBMC Logo" class="logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="collapsibleNavbar">
+                <ul class="navbar-nav mx-auto text-center gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home Page</a></li>
+                    <li class="nav-item"><a class="nav-link" href="page2.html">Courses Offered</a></li>
+                    <li class="nav-item"><a class="nav-link" href="page3.html">Enroll Now</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="page4.html">Contact Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="page5.html">About the Developer</a></li>
+                </ul>
+                <div class="d-flex align-items-center justify-content-center gap-2 mt-2 mt-lg-0">
+                    <form class="search-pill">
+                        <input type="search" placeholder="Search..." aria-label="Search">
+                        <i class="bi bi-search" style="color: #315173;"></i>
+                    </form>
+                    <a href="https://obmontessori.orangeapps.ph/landing/obmontessori/" target="_blank" class="btn-portal">Portal</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        <div class="content-container">
+            <div class="title-pill">
+                <h2>Contact Us</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <h3 class="section-heading">School Schedule</h3>
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Day / Office</th>
+                                <th>Hours</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Mon – Fri (Classes)</td>
+                                <td>7:00 AM – 4:00 PM</td>
+                            </tr>
+                            <tr>
+                                <td>Registrar & Office</td>
+                                <td>8:00 AM – 5:00 PM</td>
+                            </tr>
+                            <tr>
+                                <td>Saturday</td>
+                                <td>8:00 AM – 12:00 PM</td>
+                            </tr>
+                            <tr>
+                                <td>Sunday</td>
+                                <td>Closed</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="campus-info-box">
+                        <p class="mb-2"><strong><i class="bi bi-geo-alt-fill me-1"></i> Campus:</strong><br>
+                        B.F. Homes, Las Piñas City, Metro Manila</p>
+                        <p class="mb-2"><strong><i class="bi bi-telephone-fill me-1"></i> Phone:</strong><br>
+                        +63 2 8801 4784</p>
+                        <p class="mb-0"><strong><i class="bi bi-envelope-fill me-1"></i> Email:</strong><br>
+                        admissions_lp@obmontessori.edu.ph</p>
+                    </div>
+                </div>
+
+                <div class="col-md-7">
+                    <h3 class="section-heading">Send Us a Message</h3>
+                    <form class="contact-form">
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label small">Full Name</label>
+                            <input type="text" class="form-control" id="fullName" placeholder="Enter your full name">
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label small">Email Address</label>
+                            <input type="email" class="form-control" id="email" placeholder="Enter your email">
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label small">Subject</label>
+                            <input type="text" class="form-control" id="subject" placeholder="Enter subject">
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="form-label small">Message</label>
+                            <textarea class="form-control" id="message" rows="4" placeholder="Type your message here"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-contact-submit w-100 py-2">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 OBMC LP | Created by Chelsea Coronado - 9-Jade
+    </div>
+</body>
+</html>

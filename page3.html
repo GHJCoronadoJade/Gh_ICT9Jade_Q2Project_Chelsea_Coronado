@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <title>OBMC LP</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: url('bg-photo.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .navbar { 
+            background-color: #315173; 
+            padding: 10px 0; 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); 
+        }
+
+        .logo { 
+            width: 48px; 
+            height: 48px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            padding: 2px;
+        }
+
+        .navbar .nav-link { 
+            color: #E8C565; 
+            font-weight: 800; 
+            font-size: 0.95rem; 
+            margin: 0 4px; 
+            padding: 7px 13px; 
+            border-radius: 50px; 
+            white-space: nowrap; 
+            transition: all 0.25s ease;
+        }
+
+        .navbar .nav-link:hover, .navbar .nav-link.active { 
+            background-color: #27425E;
+            color: #F4E092;
+        }
+
+        .search-pill { 
+            background-color: white; 
+            border-radius: 50px; 
+            padding: 4px 14px; 
+            display: flex; 
+            align-items: center; 
+            width: 155px; 
+            height: 36px;
+            flex-shrink: 0;
+        }
+
+        .search-pill input { 
+            border: none; 
+            outline: none; 
+            width: 100%; 
+            font-size: 0.9rem; 
+            color: #315173;
+            background: transparent;
+        }
+
+        .btn-portal { 
+            background-color: #F4E092; 
+            color: #315173; 
+            font-weight: 800; 
+            font-size: 0.95rem; 
+            border-radius: 50px; 
+            padding: 5px 18px; 
+            height: 36px; 
+            display: inline-flex; 
+            align-items: center; 
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .btn-portal:hover { 
+            background-color: #E8C565; 
+            color: #27425E;
+        }
+
+        .main-wrapper { 
+            flex: 1; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 40px 20px; 
+        }
+
+        .content-container {
+            background-color: rgba(49, 81, 115, 0.90);
+            border-radius: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+            max-width: 900px;
+            width: 95%;
+            padding: 35px 40px;
+            color: #E8C565;
+        }
+
+        .title-pill { 
+            background-color: #27425E; 
+            display: inline-block; 
+            padding: 10px 32px; 
+            border-radius: 20px; 
+            margin-bottom: 25px;
+        }
+
+        .title-pill h2 { 
+            font-size: 2.2rem; 
+            font-weight: 800; 
+            margin: 0; 
+            color: #E8C565; 
+            -webkit-text-stroke: 1px #8A6D2F;
+        }
+
+        .enroll-form h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-top: 10px;
+            margin-bottom: 4px;
+            color: #F4E092;
+            border-bottom: 2px solid #27425E;
+            padding-bottom: 6px;
+        }
+
+        .enroll-form {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+        }
+
+        .enroll-form > h3,
+        .enroll-form > div:nth-of-type(n+9),
+        .enroll-form > button {
+            grid-column: span 6;
+        }
+
+        .enroll-form > div:nth-of-type(1),
+        .enroll-form > div:nth-of-type(2) {
+            grid-column: span 3;
+            margin-bottom: 0 !important;
+        }
+
+        .enroll-form > div:nth-of-type(3),
+        .enroll-form > div:nth-of-type(4),
+        .enroll-form > div:nth-of-type(5) {
+            grid-column: span 2;
+            margin-bottom: 0 !important;
+        }
+
+        .enroll-form > div:nth-of-type(6),
+        .enroll-form > div:nth-of-type(7),
+        .enroll-form > div:nth-of-type(8) {
+            grid-column: span 2;
+            margin-bottom: 8px !important;
+        }
+
+        .enroll-form .form-label {
+            color: #F4E092;
+            font-weight: 700;
+        }
+
+        .enroll-form select,
+        .enroll-form .form-control {
+            display: block;
+            width: 100%;
+            padding: 0.45rem 0.85rem;
+            font-size: 0.95rem;
+            color: #27425E;
+            background-color: #ffffff;
+            border: 2px solid #E8C565;
+            border-radius: 12px;
+            height: 40px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 18px;
+            color: #E8C565;
+        }
+
+        .checkbox-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px; 
+            cursor: pointer;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        #emergencynumber {
+            width: 100%;
+            margin-top: 6px;
+        }
+
+        .enroll-form > div:last-of-type {
+            background-color: #27425E;
+            color: #F4E092;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #E8C565;
+        }
+
+        .enroll-form > div:last-of-type > label {
+            font-weight: 800;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .enroll-form > div:last-of-type .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px 24px;
+            max-width: 340px;
+        }
+
+        .btn-enroll-submit {
+            background-color: #F4E092;
+            color: #315173;
+            font-weight: 800;
+            font-size: 1.05rem;
+            border: none;
+            border-radius: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-enroll-submit:hover {
+            background-color: #E8C565;
+            color: #27425E;
+        }
+
+        @media (max-width: 768px) {
+            .enroll-form > div {
+                grid-column: span 6 !important;
+            }
+        }
+
+        /* Full-width bottom footer */
+        .footer {
+            background-color: #315173;
+            color: #E8C565;
+            padding: 14px 20px;
+            margin-top: auto;
+            font-size: 15px;
+            width: 100%;
+            text-align: center;
+            font-weight: 800;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="obmc.logo(1).png" alt="OBMC Logo" class="logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="collapsibleNavbar">
+                <ul class="navbar-nav mx-auto text-center gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home Page</a></li>
+                    <li class="nav-item"><a class="nav-link" href="page2.html">Courses Offered</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="page3.html">Enroll Now</a></li>
+                    <li class="nav-item"><a class="nav-link" href="page4.html">Contact Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="page5.html">About the Developer</a></li>
+                </ul>
+                <div class="d-flex align-items-center justify-content-center gap-2 mt-2 mt-lg-0">
+                    <form class="search-pill">
+                        <input type="search" placeholder="Search..." aria-label="Search">
+                        <i class="bi bi-search" style="color: #315173;"></i>
+                    </form>
+                    <a href="https://obmontessori.orangeapps.ph/landing/obmontessori/" target="_blank" class="btn-portal">Portal</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        <div class="content-container">
+            <div class="title-pill">
+                <h2>Enroll Now</h2>
+            </div>
+
+            <form class="enroll-form">
+                <h3>Student Information</h3>
+
+                <div class="mb-3">
+                    <label for="firstname" class="form-label small">First Name</label>
+                    <input type="text" class="form-control" id="firstname" placeholder="John">
+                </div>
+
+                <div class="mb-3">
+                    <label for="lastname" class="form-label small">Last Name</label>
+                    <input type="text" class="form-control" id="lastname" placeholder="Doe">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="birthday" class="form-label small">Birthday</label>
+                    <input type="date" class="form-control" id="birthday">
+                </div>
+
+                <div>
+                    <label for="Gender" class="form-label small">Gender</label>
+                    <select id="Gender" name="Gender">
+                        <option>Female</option>
+                        <option>Male</option>
+                        <option>Rather not say</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="gradelevel" class="form-label small">Grade Level</label>
+                    <select id="gradelevel" name="gradelevel">
+                        <option>Junior Casa</option>
+                        <option>Junior Advance</option>
+                        <option>Advanced Casa</option>
+                        <option>Primary</option>
+                        <option>Intermediate</option>
+                        <option>Junior Highschool</option>
+                        <option>Senior Highschool</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="address" class="form-label small">Address</label>
+                    <input type="text" class="form-control" id="address">
+                </div>
+
+                <div class="mb-3">
+                    <label for="religion" class="form-label small">Religious Affiliation</label>
+                    <input type="text" class="form-control" id="religion">
+                </div>
+
+                <div class="mb-3">
+                    <label for="nationality" class="form-label small">Nationality</label>
+                    <input type="text" class="form-control" id="nationality">
+                </div>
+            
+                <h3>Contact Details</h3>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label small">Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="student@example.com">
+                </div>
+
+                <div class="mb-3">
+                    <label for="phonenumber" class="form-label small">Phone Number</label>
+                    <input type="text" class="form-control" id="phonenumber" placeholder="0123-456-7890">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="emergencynumber" class="form-label small">Emergency Contact</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="mother" value="mother"> Mother</label>
+                        <label><input type="checkbox" name="father" value="father"> Father</label>
+                        <label><input type="checkbox" name="guardian" value="guardian"> Guardian</label>
+                        <input type="text" class="form-control" id="emergencynumber" placeholder="0123-456-7890">
+                    </div>
+                </div>
+
+                <h3>Other Information</h3>
+
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="f2f" value="f2f"> Face-to-Face</label>
+                    <label><input type="checkbox" name="online" value="online"> Online</label>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label small">How did you learn about OBMC?</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="website" value="website"> Website</label>
+                        <label><input type="checkbox" name="Sm" value="Sm"> Social Media</label>
+                        <label><input type="checkbox" name="friends" value="friends"> Friends</label>
+                        <label><input type="checkbox" name="other" value="other"> Other</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-enroll-submit w-100 py-2">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 OBMC LP | Created by Chelsea Coronado - 9-Jade
+    </div>
+</body>
+</html>
